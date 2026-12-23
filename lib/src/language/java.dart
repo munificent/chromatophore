@@ -5,28 +5,6 @@ import 'shared.dart';
 Language makeJavaLanguage() {
   var language = Language();
 
-  // Import.
-  language.capture(r'$b(import)($ss)(\w+(?:\.\w+)*)(;)', [
-    Category.keyword,
-    Category.text,
-    Category.identifier,
-    Category.text,
-  ]);
-  // Static import.
-  language.capture(r'(import\s+static?)(\s+)(\w+(?:\.\w+)*(?:\.\*)?)(;)', [
-    Category.keyword,
-    Category.text,
-    Category.identifier,
-    Category.text,
-  ]);
-  // Package.
-  language.capture(r'(package)(\s+)(\w+(?:\.\w+)*)(;)', [
-    Category.keyword,
-    Category.text,
-    Category.identifier,
-    Category.text,
-  ]);
-
   language.regExp(r'[0-9]+\.[0-9]+f?', Category.number);
   language.regExp(r'0x[0-9a-fA-F]+', Category.number);
   language.regExp(r'[0-9]+[Lu]?', Category.number);

@@ -1,3 +1,5 @@
+import java.io.BufferedReader;
+
 static final SOME_CONSTANT = 123;
 
 @metadata

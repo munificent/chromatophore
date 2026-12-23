@@ -10,6 +10,10 @@ Language makeCLanguage() {
 
   language.include('whitespace');
 
+  // TODO: Hack. "VM" is all caps, but it's most likely a type name and not a
+  // preprocessor constant.
+  language.verbatim('VM', Category.typeName);
+
   // ALL_CAPS preprocessor macro use.
   language.regExp(allCaps, Category.preprocessor);
 

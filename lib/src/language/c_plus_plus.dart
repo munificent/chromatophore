@@ -37,6 +37,11 @@ Language makeCPlusPlusLanguage() {
     'unsigned void wchar_t',
   );
 
+  // Heuristic: An identifier followed by "<" is probably a generic type.
+  language
+      .capture('($identifier)(<)', [Category.typeName, Category.operator])
+      .push('generic');
+
   language.regExp(identifier, Category.identifier);
 
   // TODO: Multi-character escapes?
@@ -49,6 +54,19 @@ Language makeCPlusPlusLanguage() {
 
   language.regExp(r'[{}()[\].,;:]', Category.punctuation);
   language.regExp(r'[!*/&%~+=<>|-]', Category.operator);
+
+  // Generic type.
+  language.ruleSet('generic', () {
+    // Nested generic.
+    language
+        .capture('($identifier)(<)', [Category.typeName, Category.operator])
+        .push('generic');
+
+    language.regExp('>', Category.operator).pop();
+    language.regExp(identifier, Category.typeName);
+    language.regExp(r'[,\[\]]', Category.punctuation);
+    language.include('whitespace');
+  });
 
   language.ruleSet('space', () {
     language.regExp(r'[\s\n\t]', Category.whitespace);

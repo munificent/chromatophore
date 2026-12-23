@@ -9,6 +9,7 @@ import 'language/go.dart';
 import 'language/java.dart';
 import 'language/javascript.dart';
 import 'language/lisp.dart';
+import 'language/lua.dart';
 import 'language/oberon.dart';
 import 'language/ocaml.dart';
 import 'language/python.dart';
@@ -30,6 +31,7 @@ class Language {
   static final java = makeJavaLanguage();
   static final javaScript = makeJavaScriptLanguage();
   static final lisp = makeLispLanguage();
+  static final lua = makeLuaLanguage();
   static final oberon = makeOberonLanguage();
   static final ocaml = makeOCamlLanguage();
   static final python = makePythonLanguage();
@@ -49,6 +51,7 @@ class Language {
     'java': java,
     'javascript': javaScript,
     'lisp': lisp,
+    'lua': lua,
     'oberon': oberon,
     'ocaml': ocaml,
     'python': python,

@@ -6,3 +6,6 @@
 ‹r⋮#define OBJ_VAL(obj) \
     (Value)(SIGN_BIT | QNAN | \
     (uint64_t)(uintptr_t)(obj))›
+
+‹lc⋮// Template types are understood as type names even though not capitalized.›
+‹t⋮map›‹o⋮<›‹t⋮vector›‹o⋮<›‹t⋮int›‹p⋮,› ‹t⋮string›‹o⋮>>› ‹i⋮things›‹p⋮;›

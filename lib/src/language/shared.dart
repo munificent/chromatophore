@@ -4,7 +4,7 @@ import '../../chromatophore.dart';
 
 // TODO: Hack. Require an all caps name to be longer than two letters so that
 // "VM" (a type name) isn't treated as a constant.
-const allCaps = r'\b[A-Z][A-Z0-9_]{2,}\b';
+const allCaps = r'\b[A-Z][A-Z0-9_]+\b';
 const identifier = r'\b[a-zA-Z_][a-zA-Z0-9_]*\b';
 const capsIdentifier = r'\b[A-Z]+(?:[a-z][a-zA-Z0-9_]*)?\b';
 const dottedIdentifier = '$identifier(\\.$identifier)*';
