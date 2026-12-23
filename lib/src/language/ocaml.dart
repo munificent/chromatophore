@@ -17,12 +17,13 @@ Language makeOCamlLanguage() {
   language.regExp(r'\b_\b', Category.operator);
 
   language.keywords(
-      Category.keyword,
-      'and as assert asr begin class constraint do done downto else end '
-      'exception external false for fun function functor if in include inherit '
-      'initializer land lazy let lor lsl lsr lxor match method mod module '
-      'mutable new nonrec object of open or private rec sig struct then to '
-      'true try type val virtual when while with');
+    Category.keyword,
+    'and as assert asr begin class constraint do done downto else end '
+    'exception external false for fun function functor if in include inherit '
+    'initializer land lazy let lor lsl lsr lxor match method mod module '
+    'mutable new nonrec object of open or private rec sig struct then to '
+    'true try type val virtual when while with',
+  );
 
   // Capitalized names are type constructors, not types, but highlight them
   // differently from identifiers.

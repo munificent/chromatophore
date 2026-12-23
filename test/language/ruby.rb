@@ -1,4 +1,4 @@
-# Numbers.
+# Numbers:
 1234
 1_234
 1_2_3_4.5_6
@@ -24,7 +24,11 @@
 0b10101010
 0B101_01010
 
-# Strings.
-
+# Strings:
 "double-quoted"
 'single-quoted'
+
+# Keyword literals:
+false
+nil
+true

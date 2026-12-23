@@ -18,14 +18,16 @@ Language makeCLanguage() {
 
   // TODO: Make false and true a different category?
   language.keywords(
-      Category.keyword,
-      'break case const continue default do else enum extern false for '
-      'goto if inline return sizeof static struct switch true typedef union '
-      'while');
+    Category.keyword,
+    'break case const continue default do else enum extern false for '
+    'goto if inline return sizeof static struct switch true typedef union '
+    'while',
+  );
   language.keywords(
-      Category.typeName,
-      'bool char double FILE float int size_t uint16_t uint32_t uint64_t '
-      'uint8_t uintptr_t va_list void');
+    Category.typeName,
+    'bool char double FILE float int size_t uint16_t uint32_t uint64_t '
+    'uint8_t uintptr_t va_list void',
+  );
 
   language.regExp(identifier, Category.identifier);
 

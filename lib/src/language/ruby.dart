@@ -23,14 +23,15 @@ Language makeRubyLanguage() {
   language.regExp(digits, Category.number);
 
   language.keywords(
-      Category.preprocessor, '__ENCODING__ __FILE__ __LINE__ BEGIN END');
+    Category.preprocessor,
+    '__ENCODING__ __FILE__ __LINE__ BEGIN END',
+  );
   language.keywords(
-      Category.keyword,
-      'alias and begin break case class syntax def defined? do else elsif end '
-      'ensure for if in module next not or redo rescue retry return self super '
-      'then undef unless until when while yield');
-  // TODO: Better category for this.
-  language.keywords(Category.typeName, 'false nil true');
+    Category.keyword,
+    'alias and begin break case class def defined do else elsif end ensure '
+    'false for if in module next nil not or redo rescue retry return self '
+    'super then true undef unless until when while yield',
+  );
 
   language.regExp(r'@[a-zA-Z_][a-zA-Z0-9_]*\b', Category.field);
 

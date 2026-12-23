@@ -1,4 +1,4 @@
-‹lc⋮# Numbers.›
+‹lc⋮# Numbers:›
 ‹n⋮1234›
 ‹n⋮1_234›
 ‹n⋮1_2_3_4.5_6›
@@ -24,7 +24,11 @@
 ‹n⋮0b10101010›
 ‹n⋮0B101_01010›
 
-‹lc⋮# Strings.›
-
+‹lc⋮# Strings:›
 ‹s⋮"double-quoted"›
 ‹s⋮'single-quoted'›
+
+‹lc⋮# Keyword literals:›
+‹k⋮false›
+‹k⋮nil›
+‹k⋮true›

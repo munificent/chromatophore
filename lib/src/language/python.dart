@@ -10,10 +10,11 @@ Language makePythonLanguage() {
   language.regExp(r'[0-9]+[Lu]?', Category.number);
 
   language.keywords(
-      Category.keyword,
-      'and as assert break class continue def del elif else except finally '
-      'for from global if import in is lambda nonlocal not or pass print '
-      'raise return try while with yield');
+    Category.keyword,
+    'and as assert break class continue def del elif else except finally '
+    'for from global if import in is lambda nonlocal not or pass print '
+    'raise return try while with yield',
+  );
   // TODO: Better category for this.
   language.keywords(Category.typeName, 'False None True');
 

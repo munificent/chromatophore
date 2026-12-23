@@ -4,7 +4,8 @@ import 'category.dart';
 import 'token.dart';
 
 const _escape = HtmlEscape(
-    HtmlEscapeMode(escapeLtGt: true, escapeQuot: true, escapeApos: true));
+  HtmlEscapeMode(escapeLtGt: true, escapeQuot: true, escapeApos: true),
+);
 
 /// Renders a series of [Token]s to a string.
 abstract class Formatter {
@@ -39,7 +40,7 @@ class HtmlFormatter implements Formatter {
   /// Maps categories to CSS class names.
   final Map<Category, String> _cssClasses;
 
-  HtmlFormatter([this._cssClasses = defaultStyle]);
+  const HtmlFormatter([this._cssClasses = defaultStyle]);
 
   @override
   String format(Iterable<Token> tokens) {
@@ -47,9 +48,11 @@ class HtmlFormatter implements Formatter {
 
     for (var token in tokens) {
       String? style;
-      for (Category? category = token.category;
-          style == null && category != null;
-          category = category.parent) {
+      for (
+        Category? category = token.category;
+        style == null && category != null;
+        category = category.parent
+      ) {
         style = _cssClasses[category];
       }
 

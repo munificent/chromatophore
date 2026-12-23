@@ -115,11 +115,15 @@ class Language {
 
   RuleBuilder keywords(Category category, String keywords) {
     // TODO: Better way to escape regex characters.
-    var words = keywords.split(' ').map((word) => word
-        .replaceAll('?', r'\?')
-        .replaceAll('+', r'\+')
-        .replaceAll('*', r'\*')
-        .replaceAll('.', r'\.'));
+    var words = keywords
+        .split(' ')
+        .map(
+          (word) => word
+              .replaceAll('?', r'\?')
+              .replaceAll('+', r'\+')
+              .replaceAll('*', r'\*')
+              .replaceAll('.', r'\.'),
+        );
     return regExp('\\b(${words.join('|')})\\b', category);
   }
 

@@ -85,6 +85,7 @@ void cPreprocessor(Language language) {
   language.ruleSet('preprocessor', () {
     language.regExp(r'//.*', Category.lineComment).pop();
     language.include('block comment');
+    // A trailing `\` continues the directive on the next line.
     language.verbatim('\\\n', Category.preprocessor);
     language.regExp('.', Category.preprocessor);
     language.verbatim('\n', Category.text).pop();

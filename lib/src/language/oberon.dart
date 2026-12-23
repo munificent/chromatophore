@@ -8,10 +8,11 @@ Language makeOberonLanguage() {
   language.regExp(r'[0-9]+\.[0-9]+', Category.number);
 
   language.keywords(
-      Category.keyword,
-      'ARRAY BEGIN BY CASE CONST DIV DO ELSE ELSIF END EXIT FOR IF IMPORT IN '
-      'IS LOOP MOD MODULE NIL OF OR POINTER PROCEDURE RECORD REPEAT RETURN '
-      'THEN TO TYPE UNTIL VAR WHILE WITH');
+    Category.keyword,
+    'ARRAY BEGIN BY CASE CONST DIV DO ELSE ELSIF END EXIT FOR IF IMPORT IN '
+    'IS LOOP MOD MODULE NIL OF OR POINTER PROCEDURE RECORD REPEAT RETURN '
+    'THEN TO TYPE UNTIL VAR WHILE WITH',
+  );
 
   language.regExp(r'[\s\n\t]', Category.whitespace);
 
