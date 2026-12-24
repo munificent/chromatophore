@@ -1,15 +1,16 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeJavaScriptLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+\.[0-9]+f?', Category.number);
-  language.regExp(r'0x[0-9a-fA-F]+', Category.number);
-  language.regExp(r'[0-9]+', Category.number);
+  language.float('f?');
+  language.hexInteger();
+  language.integer();
 
-  cStyleComments(language);
+  language.cStyleComments();
 
   // TODO: Hack. For "What Color is Your Function?" post.
   language.verbatim('()red', Category.red);
@@ -40,8 +41,8 @@ Language makeJavaScriptLanguage() {
   language.regExp(r'[{}()[\].,;:]', Category.punctuation);
   language.regExp(r'[?!*/&%~+=<>|-]', Category.operator);
 
-  singleQuotedString(language);
-  doubleQuotedString(language);
+  language.singleQuotedString();
+  language.doubleQuotedString();
 
   return language;
 }

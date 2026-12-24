@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:chromatophore/chromatophore.dart';
-import 'package:chromatophore/src/token.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 

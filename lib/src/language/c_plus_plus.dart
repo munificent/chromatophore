@@ -1,13 +1,14 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeCPlusPlusLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+\.[0-9]+f?', Category.number);
-  language.regExp(r'0x[0-9a-fA-F]+', Category.number);
-  language.regExp(r'[0-9]+[Lu]?', Category.number);
+  language.float('f?');
+  language.hexInteger();
+  language.integer('[Lu]?');
 
   language.include('whitespace');
 
@@ -47,10 +48,10 @@ Language makeCPlusPlusLanguage() {
   // TODO: Multi-character escapes?
   language.regExp(r"'\\?.'", Category.character);
 
-  doubleQuotedString(language);
+  language.doubleQuotedString();
 
-  cPreprocessor(language);
-  cStyleComments(language);
+  language.cPreprocessor();
+  language.cStyleComments();
 
   language.regExp(r'[{}()[\].,;:]', Category.punctuation);
   language.regExp(r'[!*/&%~+=<>|-]', Category.operator);

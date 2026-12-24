@@ -1,13 +1,14 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makePythonLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+\.[0-9]+', Category.number);
-  language.regExp(r'0x[0-9a-fA-F]+', Category.number);
-  language.regExp(r'[0-9]+[Lu]?', Category.number);
+  language.float('f?');
+  language.hexInteger();
+  language.integer('[Lu]?');
 
   language.keywords(
     Category.keyword,
@@ -18,10 +19,10 @@ Language makePythonLanguage() {
   // TODO: Better category for this.
   language.keywords(Category.typeName, 'False None True');
 
-  doubleQuotedString(language);
-  singleQuotedString(language);
-  doubleQuotedRawString(language);
-  singleQuotedRawString(language);
+  language.doubleQuotedString();
+  language.singleQuotedString();
+  language.doubleQuotedRawString();
+  language.singleQuotedRawString();
   // TODO: Multi-line strings.
 
   // Capitalized type or constant name.

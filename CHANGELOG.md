@@ -1,3 +1,12 @@
+# 0.1.2
+
+*   Export `Token` class.
+
+*   Add a public `rules.dart` library with reusable grammar rules.
+
+*   Add a public `patterns.dart` library with reusable regexes for common
+    lexical grammars.
+
 # 0.1.1
 
 *   Make `HtmlFormatter()` a const constructor.

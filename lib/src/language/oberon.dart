@@ -1,11 +1,12 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../../chromatophore.dart';
-import 'shared.dart';
 
 Language makeOberonLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+', Category.number);
-  language.regExp(r'[0-9]+\.[0-9]+', Category.number);
+  language.integer();
+  language.float();
 
   language.keywords(
     Category.keyword,
@@ -18,7 +19,7 @@ Language makeOberonLanguage() {
 
   language.regExp(identifier, Category.identifier);
 
-  doubleQuotedString(language);
+  language.doubleQuotedString();
 
   language.regExp(r'[{}()[\].,;:]', Category.punctuation);
   language.regExp(r'[!*/&%~+=<>|-]', Category.operator);

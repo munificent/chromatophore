@@ -1,6 +1,7 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeRubyLanguage() {
   var language = Language();
@@ -48,8 +49,8 @@ Language makeRubyLanguage() {
   language.regExp(r'[\s\n\t]', Category.whitespace);
 
   // TODO: Multi-line strings.
-  doubleQuotedString(language);
-  singleQuotedString(language);
+  language.doubleQuotedString();
+  language.singleQuotedString();
 
   return language;
 }

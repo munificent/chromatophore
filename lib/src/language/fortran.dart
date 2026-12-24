@@ -1,12 +1,13 @@
+import '../../../patterns.dart';
+import '../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeFortranLanguage() {
   // TODO: This is just a bare-bones sketch.
   var language = Language();
 
-  language.regExp(r'[0-9]+', Category.number);
+  language.integer();
 
   language.regExp(r'[{}()[\].,;]', Category.punctuation);
   language.regExp(r'[!*/&%~+=<>|-]', Category.operator);

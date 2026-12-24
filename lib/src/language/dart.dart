@@ -1,15 +1,17 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeDartLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+\.[0-9]+f?', Category.number);
-  language.regExp(r'0x[0-9a-fA-F]+', Category.number);
-  language.regExp(r'[0-9]+', Category.number);
+  language.float('f?');
+  language.hexInteger();
+  language.integer();
 
-  cStyleComments(language);
+  // TODO: Nested block comments.
+  language.cStyleComments();
 
   // Annotation.
   language.regExp('@$identifier', Category.annotation);
@@ -37,8 +39,8 @@ Language makeDartLanguage() {
   language.regExp(r'[{}()[\].,;:]', Category.punctuation);
   language.regExp(r'[?!*/&%~+=<>|-]', Category.operator);
 
-  singleQuotedString(language);
-  doubleQuotedString(language);
+  language.singleQuotedString();
+  language.doubleQuotedString();
 
   return language;
 }

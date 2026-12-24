@@ -1,14 +1,15 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeFSharpLanguage() {
   var language = Language();
 
-  language.regExp(r'//.*', Category.lineComment);
+  language.cLineComment();
 
   // TODO: Other number formats.
-  language.regExp(r'[0-9]+(u?y|u?s|u?l|u?n|U?L|uL|u)?', Category.number);
+  language.integer('(u?y|u?s|u?l|u?n|U?L|uL|u)?');
 
   language.regExp(r'[{}()[\].,;]', Category.punctuation);
   language.regExp(r'[!*/&%~+=<>|-]', Category.operator);
@@ -39,7 +40,7 @@ Language makeFSharpLanguage() {
 
   language.regExp(r'[\s\n\t]', Category.whitespace);
 
-  doubleQuotedString(language);
+  language.doubleQuotedString();
 
   return language;
 }

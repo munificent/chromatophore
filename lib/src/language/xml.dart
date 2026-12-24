@@ -1,6 +1,7 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeXmlLanguage() {
   const tagName = r'[a-zA-Z_:][a-zA-Z_0-9:\.-]*';
@@ -30,7 +31,7 @@ Language makeXmlLanguage() {
 
   language.ruleSet('tag', () {
     language.regExp(r'/?>', Category.tag).pop();
-    doubleQuotedString(language);
+    language.doubleQuotedString();
     language.capture('($tagName)$s(=)', [Category.field, Category.operator]);
     language.regExp('.', Category.text);
   });

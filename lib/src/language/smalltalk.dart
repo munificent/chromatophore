@@ -1,11 +1,12 @@
+import '../../../rules.dart';
 import '../category.dart';
 import '../language.dart';
-import 'shared.dart';
 
 Language makeSmalltalkLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+(\.[0-9]+)?', Category.number);
+  language.float();
+  language.integer();
 
   language.regExp(r'\b[a-zA-Z_][a-zA-Z0-9_]*:', Category.keyword);
 
@@ -20,7 +21,7 @@ Language makeSmalltalkLanguage() {
 
   language.regExp(r'[\s\n\t]', Category.whitespace);
 
-  singleQuotedString(language);
+  language.singleQuotedString();
 
   return language;
 }

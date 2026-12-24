@@ -1,13 +1,14 @@
+import '../../../patterns.dart';
+import '../../../rules.dart';
 import '../../chromatophore.dart';
-import 'shared.dart';
 
 Language makeGoLanguage() {
   var language = Language();
 
-  language.regExp(r'[0-9]+', Category.number);
-  language.regExp(r'[0-9]+\.[0-9]+', Category.number);
+  language.integer();
+  language.float();
 
-  language.regExp(r'//.*', Category.lineComment);
+  language.cLineComment();
 
   language.keywords(
     Category.keyword,
@@ -47,7 +48,7 @@ Language makeGoLanguage() {
   language.regExp(r'[{}()[\].,;:]', Category.punctuation);
   language.regExp(r'[!*/&%~+=<>|-]', Category.operator);
 
-  doubleQuotedString(language);
+  language.doubleQuotedString();
 
   return language;
 }

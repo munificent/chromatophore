@@ -1,5 +1,5 @@
 name: chromatophore
-version: 0.1.1
+version: 0.1.2
 description: A customizable syntax highlighter.
 repository: 'https://github.com/munificent/typographic_markdown'
 environment:
